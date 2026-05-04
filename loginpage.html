@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="loginpage.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Login UI</title>
+
+
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to access your dashboard</p>
+
+    <div class="toggle">
+    <button class="active" type="button" id="roleStudentBtn">
+        <i class="fa-solid fa-user-graduate"></i> Student
+    </button>
+    <button type="button" id="roleTeacherBtn">
+        <i class="fa-solid fa-chalkboard-user"></i> Teacher
+    </button>
+</div>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label id="idLabel">Student ID</label>
+            <div class="input-box">
+                <i class="fa-solid fa-id-card"></i>
+        <input type="text" id="loginId" placeholder="e.g STU001" autocomplete="username" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="icon-btn" id="togglePasswordBtn" aria-label="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="error-text" id="loginError" aria-live="polite"></div>
+        <button class="login-btn" type="submit" id="loginSubmitBtn">Sign in</button>
+    </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

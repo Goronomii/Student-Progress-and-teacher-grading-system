@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="styleboardstudent.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+
+<body>
+
+<div data-page="student-dashboard"></div>
+
+<div class="header">
+    <div class="header-content">
+        
+        <div class="user">
+            <div class="avatar" id="studentAvatar">AJ</div>
+            <div>
+                <h2 id="studentName">Alice Johnson</h2>
+                <small id="studentMeta">STU001 • Grade 10 • Section 10-A</small>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3 id="generalAverage">91.5</h3>
+                <small>General Average</small>
+            </div>
+            <div class="stat-box">
+                <h3>—</h3>
+                <small>Ranking</small>
+            </div>
+            <div class="stat-box">
+                <h3 id="overallStatus">Outstanding</h3>
+                <small>Status</small>
+            </div>
+            <div class="stat-box">
+                <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <h3>All Subjects</h3>
+                <small class="muted">Quarterly comparison</small>
+            </div>
+        </div>
+
+        <div class="table-row header-row">
+            <strong>Subjects</strong>
+            <strong>Q1</strong>
+            <strong>Q2</strong>
+            <strong>Q3</strong>
+            <strong>Q4</strong>
+            <strong>Avg</strong>
+        </div>
+
+        <div id="subjectsRows"></div>
+    </div>
+
+    <div class="sidebar">
+        <div class="side-card">
+            <div class="side-card-head">
+                <h4>Student Profile</h4>
+                <small class="muted">Your account details</small>
+            </div>
+
+            <div class="profile-item">
+                <i class="fa-solid fa-id-card"></i> <span id="profileId">STU001</span>
+            </div>
+
+            <div class="profile-item">
+                <i class="fa-solid fa-users"></i> <span id="profileSection">Section 10-A</span>
+            </div>
+
+            <div class="profile-item">
+                <i class="fa-solid fa-layer-group"></i> <span id="profileYear">Grade 10</span>
+            </div>
+
+            <div class="profile-item">
+                <i class="fa-solid fa-envelope"></i> <span id="profileEmail">alice@email.com</span>
+            </div>
+        </div>
+
+       <div class="side-card">
+    <div class="side-card-head">
+        <h4>Grade Scale</h4>
+        <small class="muted">How averages are labeled</small>
+    </div>
+
+    <div class="grade-item">
+        <span class="grade-label">90 - 100</span>
+        <span class="badge badge-green">Outstanding</span>
+    </div>
+
+    <div class="grade-item">
+        <span class="grade-label">85 - 89</span>
+        <span class="badge badge-blue">Very Satisfactory</span>
+    </div>
+
+    <div class="grade-item">
+        <span class="grade-label">80 - 84</span>
+        <span class="badge badge-yellow">Satisfactory</span>
+    </div>
+
+    <div class="grade-item">
+        <span class="grade-label">75 - 79</span>
+        <span class="badge badge-orange">Fairly Satisfactory</span>
+    </div>
+
+    <div class="grade-item">
+        <span class="grade-label">Below 75</span>
+        <span class="badge badge-red">Did Not Meet</span>
+    </div>
+</div>
+
+    </div>
+
+</div>
+
+<div class="container bottom">
+    <div class="side-card performance-bottom">
+
+        <div class="performance-header">
+            <div>
+                <h4>Performance Overview</h4>
+                <small class="muted">All quarters summary</small>
+            </div>
+            <div class="badge-honor">honor ▲</div>
+        </div>
+
+        <div class="quarter-values" id="quarterValues"></div>
+
+        <div class="bars" id="quarterBars"></div>
+
+        <div class="quarter-labels">
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+        </div>
+
+        <div class="performance-stats">
+            <div>
+                <span id="overallGpa">91.5</span>
+                <small>Overall GPA</small>
+            </div>
+            <div>
+                <span class="green" id="bestGpa">92.1</span>
+                <small>Best (GPA)</small>
+            </div>
+            <div>
+                <span class="yellow" id="thisQuarterGpa">91.9</span>
+                <small>This Quarter</small>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

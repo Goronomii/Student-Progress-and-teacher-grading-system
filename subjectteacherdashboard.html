@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Teacher Dashboard</title>
+  <link rel="stylesheet" href="subjectteacherdashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div data-page="subject-teacher-dashboard"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="teacher">
+        <div class="avatar">ST</div>
+        <div>
+          <div class="teacher-name" id="subjectTeacherName">Subject Teacher</div>
+          <div class="teacher-sub">Grade 10 • Encode Quarterly Grades</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <button class="btn" type="button" id="backToMainTeacherBtn">
+          <i class="fa-solid fa-arrow-left"></i> Main Teacher
+        </button>
+        <button class="btn ghost" type="button" id="subjectTeacherLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="title" id="panelTitle">SUBJECT • Grade 10</div>
+          <div class="subtitle">Notes: students progress drop or transfer</div>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label>Quarter</label>
+            <div class="segmented" id="quarterTabs"></div>
+          </div>
+
+          <div class="field">
+            <label>Section</label>
+            <select id="stSectionSelect"></select>
+          </div>
+
+          <div class="field">
+            <label>Subject</label>
+            <select id="stSubjectSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>ID</th>
+              <th>Grade</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody id="stTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn primary" type="button" id="stSaveBtn">Save</button>
+        <button class="btn" type="button" id="stEditToggleBtn">EDIT</button>
+        <div class="hint">You can input grade at once</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

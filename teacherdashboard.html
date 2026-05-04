@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="teacherdashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div data-page="teacher-dashboard"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="teacher">
+        <div class="avatar">SC</div>
+        <div>
+          <div class="teacher-name" id="teacherName">Teacher</div>
+          <div class="teacher-sub">TCH01 • Grade 10 • Adviser</div>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-num" id="statsStudents">0</div>
+          <div class="kpi-label">Students</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" id="statsAverage">—</div>
+          <div class="kpi-label">Class Average</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" id="statsPassing">—</div>
+          <div class="kpi-label">Passing</div>
+        </div>
+        <button class="btn ghost" type="button" id="teacherLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <div class="left">
+        <div class="field">
+          <label>Section</label>
+          <select id="sectionFilter"></select>
+        </div>
+        <div class="field">
+          <label>Search</label>
+          <div class="input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="studentSearch" type="text" placeholder="Search name / ID / email" />
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <button class="btn" id="openSubjectTeacherBtn" type="button">
+          <i class="fa-solid fa-book-open-reader"></i> Subject Teacher
+        </button>
+        <button class="btn primary" id="openEnrollBtn" type="button">
+          <i class="fa-solid fa-user-plus"></i> Enroll Student
+        </button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-title">
+        <div>
+          <div class="title">Grade 10 Students</div>
+          <div class="subtitle">Manage enrollment and encode quarterly grades</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>ID</th>
+              <th>Section</th>
+              <th>Year</th>
+              <th>Gen. Avg</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="studentsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Enroll Modal -->
+  <div class="modal" id="enrollModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Enroll New Student</div>
+          <div class="modal-sub">This student will be visible to all subject teachers.</div>
+        </div>
+        <button class="btn-icon" id="enrollCancelBtn" type="button" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form class="modal-body" id="enrollForm">
+        <div class="grid">
+          <div class="field">
+            <label>Full Name</label>
+            <input name="fullName" type="text" placeholder="e.g. Maria Santos" required />
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input name="email" type="email" placeholder="student@school.edu" />
+          </div>
+          <div class="field">
+            <label>Student ID (optional)</label>
+            <input name="studentId" type="text" placeholder="e.g. STU010" />
+          </div>
+          <div class="field">
+            <label>Section</label>
+            <select name="section" required>
+              <option value="Section 10-A">Section 10-A</option>
+              <option value="Section 10-B">Section 10-B</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Year Level</label>
+            <select name="yearLevel" required>
+              <option value="Grade 10">Grade 10</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Login Password</label>
+            <input name="password" type="text" placeholder="Auto-generated from name" readonly required />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" type="button" id="enrollCancelBtn2">Cancel</button>
+          <button class="btn primary" type="submit">Enroll Student</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-backdrop"></div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Edit Student Info</div>
+          <div class="modal-sub">Changes sync across all teacher views.</div>
+        </div>
+        <button class="btn-icon" id="editCancelBtn" type="button" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form class="modal-body" id="editForm">
+        <div class="grid">
+          <div class="field">
+            <label>Student ID</label>
+            <input name="studentId" type="text" readonly />
+          </div>
+          <div class="field">
+            <label>Full Name</label>
+            <input name="fullName" type="text" required />
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input name="email" type="email" />
+          </div>
+          <div class="field">
+            <label>Section</label>
+            <select name="section" required>
+              <option value="Section 10-A">Section 10-A</option>
+              <option value="Section 10-B">Section 10-B</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Year Level</label>
+            <select name="yearLevel" required>
+              <option value="Grade 10">Grade 10</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Academic Status</label>
+            <select name="academicStatus">
+              <option value="Active">Active</option>
+              <option value="With Honors">With Honors</option>
+              <option value="Passed">Passed</option>
+              <option value="Failed">Failed</option>
+              <option value="Dropped Out">Dropped Out</option>
+              <option value="Transferred">Transferred</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Login Password</label>
+            <input name="password" type="text" required />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" type="button" id="editCancelBtn2">Cancel</button>
+          <button class="btn primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-backdrop"></div>
+  </div>
+
+  <!-- Encode Modal -->
+  <div class="modal" id="encodeModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Encode Grade</div>
+          <div class="modal-sub"><span id="encodeStudentName">Student</span> • <span id="encodeStudentId">—</span></div>
+        </div>
+        <button class="btn-icon" id="encodeCancelBtn" type="button" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid grid-3">
+          <div class="field">
+            <label>Subject</label>
+            <select id="encodeSubject"></select>
+          </div>
+          <div class="field">
+            <label>Quarter</label>
+            <select id="encodeQuarter"></select>
+          </div>
+          <div class="field">
+            <label>Grade</label>
+            <input id="encodeGrade" type="number" min="0" max="100" placeholder="75-100" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" type="button" id="encodeCancelBtn2">Cancel</button>
+          <button class="btn primary" type="button" id="encodeSaveBtn">Save Grade</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
